@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { apiFetch } from "@/lib/apiFetch";
 
 interface User {
   id: string;
@@ -26,7 +27,7 @@ export default function ProfilePage() {
   useEffect(() => {
     async function getProfile() {
       try {
-        const response = await fetch("/api/auth/me");
+        const response = await apiFetch("/api/auth/me");
 
         if (!response.ok) {
           router.replace("/login");
@@ -56,7 +57,7 @@ export default function ProfilePage() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/profile", {
+      const response = await apiFetch("/api/profile", {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

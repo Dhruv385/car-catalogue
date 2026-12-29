@@ -27,7 +27,7 @@ export default async function Home() {
     <div>
       <h1 className="text-2xl font-bold">Mini Car Catalogue</h1>
       <p className="mt-2 text-gray-600 dark:text-gray-400">
-        Browse a small catalogue of cars, pulled from a practice API.
+        Browse a small catalogue of cars.
       </p>
 
       <div className="mt-8 flex items-center justify-between">
