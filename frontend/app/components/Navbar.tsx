@@ -13,27 +13,30 @@ export default function Navbar({ user }: { user: CurrentUser | null }) {
 
   return (
     <header className="border-b border-gray-200 dark:border-gray-800">
-      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <Link href="/" className="text-lg font-semibold">
+      <nav className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-5 gap-y-3 px-4 py-4 sm:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" className="text-lg font-semibold sm:justify-self-start">
           Mini Car Catalogue
         </Link>
         {!isAuthPage && (
-          <div className="flex flex-wrap items-center gap-4">
-            <ul className="flex flex-wrap items-center gap-4 text-sm font-medium">
+          <>
+            <ul className="col-span-2 row-start-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-medium sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-5">
               {links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white"
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className={`transition-colors ${pathname === link.href ? "text-gray-950 dark:text-white" : "text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white"}`}
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <ThemeToggle />
-            <UserMenu user={user} />
-          </div>
+            <div className="col-start-2 row-start-1 flex items-center justify-self-end gap-3 sm:col-start-3">
+              <ThemeToggle />
+              <UserMenu user={user} />
+            </div>
+          </>
         )}
       </nav>
     </header>
