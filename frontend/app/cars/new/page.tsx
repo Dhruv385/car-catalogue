@@ -7,6 +7,7 @@ import { ALLOWED_TYPES, MAX_SIZE_BYTES } from "@/lib/constants";
 export default function NewCarPage() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -118,6 +119,19 @@ export default function NewCarPage() {
             min="0"
             value={price}
             onChange={(event) => setPrice(event.target.value)}
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="description" className="block text-sm font-medium">
+            Description
+          </label>
+          <input
+            id="description"
+            type="text"
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
             className="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
           />
         </div>
