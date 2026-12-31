@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { API_BASE_URL } from "@/lib/constants";
 import type { Car, ProductsResponse } from "@/lib/types";
 import FavouriteButton from "@/app/components/FavouriteButton";
+import CarImageSlider from "@/app/components/CarImageSlider";
 
 type Params = Promise<{ id: string }>;
 
@@ -71,20 +71,8 @@ export default async function CarDetailPage({ params }: { params: Params }) {
         ${car.price.toLocaleString()}
       </p>
       <p className="mt-6 text-gray-700 dark:text-gray-300">{car.description}</p>
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {car.images.map((src, index) => (
-          <div
-            key={src}
-            className="relative aspect-square overflow-hidden rounded bg-gray-50 dark:bg-gray-800"
-          >
-            <Image
-              src={src}
-              alt={`${car.title} photo ${index + 1}`}
-              fill
-              className="object-contain"
-            />
-          </div>
-        ))}
+      <div className="mt-6 max-w-4xl">
+        <CarImageSlider images={car.images} title={car.title} />
       </div>
     </div>
   );
