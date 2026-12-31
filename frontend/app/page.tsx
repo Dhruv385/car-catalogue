@@ -1,8 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import { API_BASE_URL } from "@/lib/constants";
 import type { Car, ProductsResponse } from "@/lib/types";
 import { refreshCars } from "@/app/actions";
+import FeaturedCarsScroller from "@/app/components/FeaturedCarsScroller";
 
 async function getFeaturedCars(): Promise<Car[]> {
   const res = await fetch(
@@ -73,27 +72,8 @@ export default async function Home() {
           </form>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cars.map((car) => (
-            <Link
-              key={car.id}
-              href={`/cars/${car.id}`}
-              className="rounded-xl border border-gray-200 p-3 transition hover:-translate-y-1 hover:border-gray-400 hover:shadow-lg dark:border-gray-800 dark:hover:border-gray-600"
-            >
-              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-gray-50 dark:bg-gray-800">
-                <Image
-                  src={car.thumbnail}
-                  alt={car.title}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <p className="mt-3 font-medium">{car.title}</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                ${car.price.toLocaleString()}
-              </p>
-            </Link>
-          ))}
+        <div className="mt-6">
+          <FeaturedCarsScroller cars={cars} />
         </div>
       </section>
     </div>
